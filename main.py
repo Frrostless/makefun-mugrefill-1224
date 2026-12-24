@@ -17,6 +17,8 @@ def main() -> int:
         raise ValueError(f"line must be 1-159 chars, got {len(LINE)}")
     if "\n" in LINE or LINE != LINE.strip():
         raise ValueError("one clean line only")
+    if "3:30" not in LINE:
+        raise ValueError("the deadline is the joke's clock")
     folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "entry.txt").write_text(LINE, encoding="utf-8")
